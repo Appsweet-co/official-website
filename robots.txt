@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://appsweet.co/sitemap.xml
