@@ -78,7 +78,34 @@ nav a:hover, .footer a:hover {
 }
 
 .hero {
-  background: radial-gradient(ellipse at 95% 100%, #1b2a29 0%, transparent 65%);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--surface);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* The embedded preview paints while the preloaded image downloads. */
+  background-image: url("hero-data-flow.webp"),
+    url("data:image/webp;base64,UklGRoIBAABXRUJQVlA4IHYBAABQCwCdASqAAEgAPqlSo00mJKMiJngJAMAVCWcA0yavWdSGy1t8f7dDdiarnje4NyZQY/ykrmVVShotYNC6d5dIlaVGu85Xe7MbrenRsk34uzNfixV8bgGnrcg4pAhxc1KeAnAA/viz4mavHGctD98KiRmreKTISoCfr5AG5hGjdYhLObpEseAC25any9dPL1a3xHXN7ti1nJyJRbcdaY1vE763wzJJ08/pMhzmq/O5jvgDyIAG8k0umnWJE3hcJcBNCSOf2t1DNbdEG+iu37js1gOJHEvetQwc4w7k7OK1QsnZmrwzDIY+VqtDe47CVc4oT482XZ6yY6B3iUJLJICqy9kBkAM1XDKXvrE1crsA1dBwvP72GLN72bfp651XWAYkydsRH8oXIveD5U+NXpDgB37oTWuifBnUKw4BnbR/+sA3GRpPyCsABdGzqlw+q/Dk8FAA3bzvWw1c7GLaoursuFNlBbJw48dQcAzMMglMDYY20AAAAA==");
+  background-position: 72% 60%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .24;
+}
+
+@supports (mask-image: linear-gradient(black, transparent)) {
+  @media (min-width: 72rem) {
+    .hero::before {
+      opacity: .6;
+      mask-image: linear-gradient(to right, rgb(0 0 0 / .4) 72%, #000 98%);
+    }
+  }
 }
 
 .hero-inner { padding-block: clamp(3.5rem, 7vw, 6.4rem); }
